@@ -1,0 +1,118 @@
+/* Estilo geral */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #fff; /* deixa o texto branco para contraste */
+  /*botei o fundo de garagem pra combinar om o tema*/
+  background-image: url('https://img.freepik.com/fotos-premium/interior-de-garagem-escura-com-linhas-brancas-ilustracao-3d_501785-9001.jpg?semt=ais_incoming&w=740&q=80');
+  background-size: cover;       /* ocupa toda a tela */
+  background-position: center;  /* centraliza a imagem */
+  background-repeat: no-repeat; /* não repete */
+  background-attachment: fixed; /* efeito parallax leve */
+}
+
+
+/* Cabeçalho */
+header {
+  background: #1e3d59;
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+/* Seção de listagem */
+.listagem {
+  display: flex;              
+  justify-content: center;    
+  flex-wrap: wrap;            
+  gap: 20px;                  
+  padding: 30px 20px;
+}
+
+/* Card de carro */
+.carro {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  flex: 1 1 280px;
+  max-width: 280px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carro:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 0, 0, 0.971);
+}
+
+.carro img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.carro h2 {
+  color: #1e3d59;
+  margin: 12px 0 8px;
+}
+
+.carro p {
+  font-size: 0.95em;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.5em;
+  }
+
+  .carro p {
+    font-size: 0.9em;
+  }
+}
+
+/* -------------------- */
+/* Área da pista com carro animado */
+.pista {
+  position: relative;
+  height: 120px;
+  background: #fcfcfd;
+  overflow: hidden;
+  margin: 40px 20px;
+  /*gostei do arredondamento das pontas*/
+  border-radius: 120px;
+}
+
+/* Carro animado */
+.carro-animado {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  animation: moverCarro 5s linear infinite;
+}
+
+/* Animação do carro */
+@keyframes moverCarro {
+  0% {
+    left: -120px; /* começa fora da tela à esquerda */
+  }
+  100% {
+    left: 100%;   /* sai à direita */
+  }
+}
+
+/* Carro dentro da pista */
+.carro-animado img {
+  width: 100%;
+  border-radius: 8px;
+}
